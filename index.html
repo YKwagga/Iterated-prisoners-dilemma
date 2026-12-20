@@ -119,16 +119,18 @@
 <section class="view home" data-page="home" hidden>
   <section class="hero">
     <div>
-    <h1>Split or steal?</h1>
-    <p class="lead">Two players. Each round, both secretly choose to <strong class="c-split">split</strong> or <strong class="c-steal">steal</strong>.
-      Then both choices are revealed and points are handed out. Now do that 200 times in a row.
-      What's the smartest way to play?</p>
+      <h1>Split or steal?</h1>
+      <p class="lead">Two players. Each round, both secretly choose to <strong class="c-split">split</strong> or <strong class="c-steal">steal</strong>.
+        Then both choices are revealed and points are handed out. Now keep playing, round after round.
+        What's the smartest way to play?</p>
     </div>
-    <figure class="sample-game" aria-live="polite">
-      <figcaption>A real game from this app: two strategies, 20 rounds.</figcaption>
+    <figure class="sample-game">
+      <figcaption>A short example: two of the app's strategies play <span data-fill="sampleRounds">20</span> rounds.</figcaption>
       <div id="sampleGame"></div>
+      <p id="sgInfo" class="sg-info" aria-live="polite">Hover a square, or focus it and use the arrow keys, to read each round.</p>
       <div class="sg-foot">
-        <span><span class="sw split"></span> split &nbsp; <span class="sw steal"></span> steal</span>
+        <span class="sg-legend"><span class="sw split"></span> split <span class="sw steal"></span> steal</span>
+        <button type="button" id="sampleSeed" class="sg-seed" title="Copy a link that replays this exact game"></button>
         <button type="button" id="sampleDeal">Deal another game</button>
       </div>
     </figure>
@@ -137,26 +139,28 @@
   <section class="card">
     <h2>The game in one minute</h2>
     <div class="home-game">
-      <table class="payoff" aria-label="Points per round: yours, then theirs">
-        <tr><th></th><th>They split</th><th>They steal</th></tr>
-        <tr><th>You split</th><td class="po-cc">3 · 3</td><td class="po-cd">0 · 5</td></tr>
-        <tr><th>You steal</th><td class="po-dc">5 · 0</td><td class="po-dd">1 · 1</td></tr>
+      <table class="payoff">
+        <caption>Points per round, yours first</caption>
+        <thead><tr><td></td><th scope="col">They split</th><th scope="col">They steal</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">You split</th><td class="po-cc" data-po="R R">3 · 3</td><td class="po-cd" data-po="S T">0 · 5</td></tr>
+          <tr><th scope="row">You steal</th><td class="po-dc" data-po="T S">5 · 0</td><td class="po-dd" data-po="P P">1 · 1</td></tr>
+        </tbody>
       </table>
       <div class="home-text">
-        <p>If you both split, you each get 3 points. If you both steal, you each get just 1.
-          But if one steals while the other splits, the stealer gets 5 and the splitter gets nothing.</p>
-        <p>Think it through from your side. If the other player splits, stealing gets you 5 instead of 3.
-          If they steal, stealing gets you 1 instead of 0. Either way, stealing pays more.
-          But if both of you think like that, you both end up with 1 point instead of 3:
-          what's best for each player alone is worse for both together.</p>
-        <p>That's the <strong>Prisoner's Dilemma</strong>. The name comes from a story about two suspects questioned separately,
+        <p>If you both split, you each get <span data-fill="R">3</span> points. If you both steal, you each get <span data-fill="P">1</span>.
+          If one steals and the other splits, the stealer gets <span data-fill="T">5</span> and the splitter gets <span data-fill="S">0</span>.</p>
+        <p>From your side, stealing always pays more: <span data-fill="T">5</span> instead of <span data-fill="R">3</span> if they split,
+          <span data-fill="P">1</span> instead of <span data-fill="S">0</span> if they steal. But if both players reason that way,
+          both get <span data-fill="P">1</span> instead of <span data-fill="R">3</span>. What's best for each player alone is worse for both together.</p>
+        <p>That's the <strong>Prisoner's Dilemma</strong>, named after a story about two suspects questioned separately,
           each tempted to betray the other. You may know it from the TV game show <em>Golden Balls</em>.</p>
-        <p class="muted">(Points per round, yours first. These are the standard numbers; you can change them under Edit settings on the other pages.)</p>
+        <p class="muted">These are the standard numbers. You can change them with Edit settings on any other page.</p>
       </div>
     </div>
   </section>
 
-  <section class="card home-prose">
+  <section class="home-prose plain">
     <h2>Why play it again and again?</h2>
     <p>Played once, there's no tomorrow, so there's no reason to be nice. But when you'll meet again,
       what you do now affects how the other player treats you later. You can reward, punish, forgive or hold a grudge.</p>
@@ -164,7 +168,7 @@
       even animals sharing food. The question this app explores: <strong>when the game repeats, which approach works best?</strong></p>
   </section>
 
-  <section class="card home-prose">
+  <section class="home-prose plain">
     <h2>What's a strategy?</h2>
     <p>A strategy is a simple rule for choosing your move, based on what's happened so far. For example:</p>
     <ul class="strategy-examples">
@@ -173,10 +177,10 @@
       <li><strong>Tit for Tat:</strong> starts friendly, then copies whatever the other player did last round.</li>
       <li><strong>Grim Trigger:</strong> friendly until betrayed once, then never forgives.</li>
     </ul>
-    <p>This app has 20 of them, from simple to sneaky, and you can <a href="#strategies">build your own</a>.</p>
+    <p>This app has <span data-fill="strategies">20</span> of them, from simple to sneaky, and you can <a href="#strategies">build your own</a>.</p>
   </section>
 
-  <section class="card home-prose">
+  <section class="home-prose plain">
     <h2>Where this comes from</h2>
     <p>In 1980, political scientist Robert Axelrod invited experts to send in computer programs to play this game
       against each other, in a round-robin tournament just like the one here. The results surprised a lot of people.
@@ -188,13 +192,13 @@
     <p class="muted">Make a guess first, then click to find out.</p>
     <div class="experiments">
       <button type="button" class="experiment" data-experiment="default">
-        <strong>Who wins when every strategy plays every other one?</strong><span>Runs the standard tournament: 20 strategies, 200 rounds per game.</span></button>
+        <strong>Who wins when every strategy plays every other one?</strong><span>Runs the standard tournament: <span data-fill="strategies">20</span> strategies, <span data-fill="rounds">200</span> rounds per game.</span></button>
       <button type="button" class="experiment" data-experiment="noise">
-        <strong>What if players sometimes make mistakes?</strong><span>The same tournament, but 5% of moves come out the opposite of what was intended.</span></button>
+        <strong>What if players sometimes make mistakes?</strong><span>The same tournament, but <span data-fill="noise">5</span>% of moves come out the opposite of what was intended.</span></button>
       <button type="button" class="experiment" data-experiment="evolution">
-        <strong>If winners have more offspring, who's left after 200 generations?</strong><span>Each generation, strategies grow or shrink according to how well they score.</span></button>
+        <strong>If winners have more offspring, who's left after <span data-fill="generations">200</span> generations?</strong><span>Each generation, strategies grow or shrink according to how well they score.</span></button>
       <button type="button" class="experiment" data-experiment="play">
-        <strong>Can you tell which strategy you're up against?</strong><span>Play about 20 rounds against a hidden bot, then guess.</span></button>
+        <strong>Can you tell which strategy you're up against?</strong><span>Play about <span data-fill="playRounds">20</span> rounds against a hidden bot, then guess.</span></button>
     </div>
     <p class="muted">Each one resets the settings to the standard ones before running.</p>
   </section>

@@ -32,6 +32,8 @@
 
 - 2026-12-20: Restyle, hero game, fonts and the tab fix committed (e24d8e7), pushed and confirmed live on GitHub Pages.
 
+- 2026-12-20: Second polish pass built and tested locally (1280/768/375 px, keyboard on the sample strip, deuteranopia simulation, #home?seed replay, Home experiments, Play squares, 34/34 sanity checks, no console errors). Phone app bar 76 px (was ~150). Committed and pushed.
+
 ## Goal
 Vanilla JS/CSS IPD round-robin tournament app (no deps, no build, opens by double-clicking index.html) to explore which strategies do well under different payoffs, game lengths and noise; easy to extend with new strategies/features.
 
@@ -120,11 +122,11 @@ Run with the engine in Node (script kept outside the project). 20 strategies, se
 ## Open questions
 (none)
 
-- 2026-12-20: Restyle decisions (user: "go with recommendations"):
-  - Whole app, not only Home (one stylesheet; the rules are app-wide). Content and section order unchanged; nothing deleted (nothing fake found).
-  - Font: system serif stack (Charter / Iowan Old Style / Sitka / Cambria / Georgia), one family for text, tables and canvas labels; monospace only for code. Chosen over a self-hosted font to keep zero dependencies and downloads. Headings weight 400–500, sentence case.
-  - Accent: the split green (from the game itself) for primary buttons, links, focus; red stays for stealing only. Background: dark neutral tinted toward that green. Depth from surface steps; hairlines 8–10% white; no shadows/glows.
-  - Spacing only from 4, 8, 12, 16, 24, 32, 48, 64, 96. Radius 12 for cards and tiles, 8 for buttons, inputs and tags (custom-strategy pill badge becomes a tag); tiny data cells 4.
-  - One primary and one quiet (transparent, hairline) secondary. Motion only on hover/focus: colour fades, 120 ms ease-out, off with prefers-reduced-motion.
-  - Bright moment: the hero shows one real 20-round game between two random built-in strategies, run by the engine (fresh random seed per deal, UI only), with a "Deal another game" button. Shows the product's output without naming any tournament winner.
-  - Bug fix: `setupTabs` opens the first visible tab.
+- 2026-12-20: Second polish pass approved with all recommendations:
+  - Copy: hero says "round after round" (no 200), sample card is "a short 20-round example"; "The game in one minute" tightened to rules / temptation vs. outcome / name; payoff note says where to change the numbers.
+  - One `STANDARD_GAME` (5/3/1/0, 200 rounds) and `SAMPLE_ROUNDS` in ui-common.js; Home's payoff table, rules text and experiment descriptions are filled from them (static numbers stay in the HTML as a no-JS fallback). HTML form defaults and the engine's sanity-test fixture keep their own numbers.
+  - Sample strip: round numbers, a label and tooltip per square, arrow-key navigation with a readout line, hairline between score and moves, squares capped at 20 px. Seed shown on the card; clicking copies a `#home?seed=N` link that replays the same game (pair and moves come from the seed).
+  - Steal squares carry a dark diagonal stripe (sample strip, Play page, legends) so moves don't rely on colour. The tournament's canvas game viewer is unchanged (its hover line names the moves).
+  - Payoff table: caption, scope on headers, a spoken "You 3, them 3" per cell.
+  - Phone nav (under 600 px): one sideways-scrolling row; the active page is scrolled into view.
+  - The three short prose sections lose their card boxes (hairline-separated text); order unchanged.

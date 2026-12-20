@@ -53,7 +53,7 @@ function randomSeed() {
 const PAGES = [];
 function registerPage(page) { PAGES.push(page); }
 function currentPageId() {
-  const id = location.hash.slice(1);
+  const id = location.hash.slice(1).split("?")[0];   // "#home?seed=1" opens home
   return PAGES.some(p => p.id === id) ? id : PAGES[0].id;
 }
 function showPage(id) {
@@ -63,6 +63,8 @@ function showPage(id) {
     a.classList.toggle("active", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
+  const nav = $("nav"), active = nav.querySelector("a.active");
+  if (active && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = active.offsetLeft - nav.offsetLeft - 16;
   const page = PAGES.find(p => p.id === id);
   $("settingsBar").hidden = !!page.hideSettings;
   document.title = page.id === "home" ? "Iterated Prisoner's Dilemma" : `${page.label} · Iterated Prisoner's Dilemma`;
@@ -91,9 +93,16 @@ function setupTabs(name, onChange) {
   return show;
 }
 
+// ---- Standard game -----------------------------------------------------------------
+// The standard Prisoner's Dilemma numbers, shared by the presets, the Home
+// page text and its one-click experiments. (The form's default values in
+// index.html and the engine's sanity-test fixture keep their own copies.)
+const STANDARD_GAME = Object.freeze({ payoffs: Object.freeze({ T: 5, R: 3, P: 1, S: 0 }), rounds: 200 });
+const SAMPLE_ROUNDS = 20;   // length of the example game on the Home page
+
 // ---- Game presets --------------------------------------------------------------
 const GAME_PRESETS = [
-  { id: "pd", name: "Prisoner's Dilemma", payoffs: { T: 5, R: 3, P: 1, S: 0 },
+  { id: "pd", name: "Prisoner's Dilemma", payoffs: { ...STANDARD_GAME.payoffs },
     about: "Stealing always pays more on the round, yet both splitting beats both stealing." },
   { id: "chicken", name: "Chicken", payoffs: { T: 5, R: 3, P: 0, S: 1 },
     about: "Both stealing is the worst outcome, so the best reply is the opposite of what the other does." },
