@@ -1,7 +1,8 @@
 "use strict";
 
 /* =====================================================================
- * UI page: Checks — the engine's sanity checks (runSanityChecks()).
+ * UI page: Checks — the engine's sanity checks (runSanityChecks()). Not in
+ * the navigation (it's for development); open it with #checks in the address.
  * ===================================================================== */
 function startSanity() {
   setBusy(true);
@@ -30,5 +31,6 @@ function renderSanity(res) {
 registerPage({
   id: "checks",
   label: "Checks",
+  hidden: true,
   init() { $("sanityBtn").addEventListener("click", startSanity); },
 });

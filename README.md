@@ -24,7 +24,10 @@ Use the link above, or download the repo and open `index.html` in a browser
 - **Play**: you against a bot (hidden by default); guess which strategy it was.
 - **Strategies**: pick who takes part, adjust strategy settings, and build your
   own strategies (memory-one builder or code editor, saved in your browser).
-- **Checks**: engine sanity checks (also `runSanityChecks()` in the console).
+
+For development, the engine's sanity checks run from the browser console with
+`runSanityChecks()`, or on a page that's left out of the navigation: add
+`#checks` to the address.
 
 Shared settings (payoffs and game presets, rounds, fixed or hidden length,
 mistakes and misperception noise, repetitions, seed, self-play) sit in the bar at

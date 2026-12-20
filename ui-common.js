@@ -44,8 +44,9 @@ function randomSeed() {
 }
 
 // ---- Pages -------------------------------------------------------------------
-// registerPage({ id, label, init, onShow, onSettingsChange }). The address
-// (#id) picks the page, so the browser's back button and links work.
+// registerPage({ id, label, init, onShow, onSettingsChange, hidden }). The
+// address (#id) picks the page, so the browser's back button and links work.
+// hidden: true leaves the page out of the navigation (still reachable by #id).
 const PAGES = [];
 function registerPage(page) { PAGES.push(page); }
 function currentPageId() {
@@ -246,7 +247,7 @@ function csvCell(v) {
 // ---- Start-up --------------------------------------------------------------------------
 function initApp() {
   loadCustoms(); // saved custom strategies, before any page lists strategies (ui-strategies.js)
-  for (const p of PAGES) $("nav").append(el("a", { href: "#" + p.id, "data-page": p.id, text: p.label }));
+  for (const p of PAGES) if (!p.hidden) $("nav").append(el("a", { href: "#" + p.id, "data-page": p.id, text: p.label }));
   setupPresets();
   $("seed").value = randomSeed();
   $("newSeed").addEventListener("click", () => { $("seed").value = randomSeed(); onFormChange(); });

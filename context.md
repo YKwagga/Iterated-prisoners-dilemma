@@ -20,6 +20,7 @@
 
 - 2026-12-21: Project put under git with remote https://github.com/YKwagga/Iterated-prisoners-dilemma, committed on main on top of the repo's initial commit; the user pushed it (this machine had no saved GitHub login for Claude to push with).
 - 2026-12-21: Live on GitHub Pages (user enabled it: deploy from branch main, root) at https://ykwagga.github.io/Iterated-prisoners-dilemma/. Checked live: all 16 files load, every page works, 34/34 sanity checks pass. README links to it.
+- 2026-12-21: Checks page taken out of the navigation at the user's request (not relevant to other people). Still reachable at `#checks` and via `runSanityChecks()` in the console, for development; `registerPage({ hidden: true })`.
 - 2026-12-21: `.claude/launch.json` now tracked (user's request) so future sessions can serve and test the app; the rest of `.claude/` stays ignored. README rewritten (how to run, pages, adding a strategy, files). `.gitignore` excludes `.DS_Store` and `.claude/` except `launch.json`.
 
 ## Goal
