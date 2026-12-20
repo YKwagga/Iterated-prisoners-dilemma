@@ -125,7 +125,7 @@ function drawEvolution() {
   }
   // Axes.
   const muted = themeColor("--muted");
-  ctx.fillStyle = muted; ctx.font = "11px system-ui, sans-serif";
+  ctx.fillStyle = muted; ctx.font = `12px ${CANVAS_FONT}`;
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (const v of [0, 0.25, 0.5, 0.75, 1]) ctx.fillText(`${v * 100}%`, L.pad.l - 6, y(v));
   ctx.textAlign = "center"; ctx.textBaseline = "top";

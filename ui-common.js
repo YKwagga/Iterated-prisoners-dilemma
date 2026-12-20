@@ -9,6 +9,8 @@
  * in the navigation in the order their files are loaded.
  * ===================================================================== */
 const $ = id => document.getElementById(id);
+// Canvas labels use the page font (the --font variable in style.css).
+const CANVAS_FONT = getComputedStyle(document.documentElement).getPropertyValue("--font").trim() || "Georgia, serif";
 function el(tag, props, ...kids) {
   const e = document.createElement(tag);
   if (props) for (const [k, v] of Object.entries(props)) {
@@ -85,7 +87,7 @@ function setupTabs(name, onChange) {
     if (onChange) onChange(tab);
   };
   bar.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); });
-  show(bar.querySelector("[data-tab]").dataset.tab);
+  show(bar.querySelector("[data-tab]:not([hidden])").dataset.tab);  // first visible tab
   return show;
 }
 

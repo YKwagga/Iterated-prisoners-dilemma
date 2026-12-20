@@ -46,13 +46,37 @@ const EXPERIMENTS = {
   },
 };
 
+// ---- Sample game in the hero -----------------------------------------------------
+// One real 20-round game between two different built-in strategies, played
+// by the engine with a fresh random seed (UI only). It changes only when
+// the visitor deals another game.
+function dealSampleGame() {
+  const rand = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+  const i = rand(STRATEGIES.length);
+  let j = rand(STRATEGIES.length - 1);
+  if (j >= i) j++;
+  const settings = {
+    payoffs: { T: 5, R: 3, P: 1, S: 0 }, rounds: 20, lengthMode: "fixed",
+    noise: 0, noiseMode: "both", perception: 0, repetitions: 1,
+    seed: "home-" + rand(1e9), selfPlay: false,
+  };
+  const g = runTournament(settings, [STRATEGIES[i], STRATEGIES[j]]).games[0];
+  const player = (name, moves, score) => el("div", { class: "sg-player" },
+    el("div", { class: "sg-head" },
+      el("span", { class: "sg-name", text: name }),
+      el("span", { class: "sg-score" }, String(score), el("span", { text: " points" }))),
+    el("div", { class: "sg-moves", "aria-label": `${name}: ${[...moves].map(m => (m === "S" ? "split" : "steal")).join(", ")}` },
+      ...[...moves].map(m => el("span", { class: "sq " + (m === "S" ? "split" : "steal") }))));
+  $("sampleGame").replaceChildren(player(g.a, g.actualA, g.scoreA), player(g.b, g.actualB, g.scoreB));
+}
+
 registerPage({
   id: "home",
   label: "Home",
   hideSettings: true,
   init() {
+    dealSampleGame();
+    $("sampleDeal").addEventListener("click", dealSampleGame);
     for (const b of document.querySelectorAll("[data-experiment]")) b.addEventListener("click", () => EXPERIMENTS[b.dataset.experiment]());
-    // "Run a tournament" runs straight away with the current settings.
-    document.querySelector('[data-home-run="tournament"]').addEventListener("click", e => { e.preventDefault(); goTo("tournament"); startRun(false); });
   },
 });

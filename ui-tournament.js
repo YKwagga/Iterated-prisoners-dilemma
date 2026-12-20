@@ -386,7 +386,7 @@ function drawViewer() {
   const steps = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
   const step = steps.find(s => s * cw >= 50) || 100000;
   ctx.fillStyle = C.muted;
-  ctx.font = "10px system-ui, sans-serif";
+  ctx.font = `11px ${CANVAS_FONT}`;
   ctx.textBaseline = "top";
   for (let r = Math.max(step, Math.ceil((first + 1) / step) * step); r <= last + 1; r += step) {
     const x = (r - 1) * cw - x0;

@@ -118,14 +118,20 @@
 <!-- ===== Home ===== -->
 <section class="view home" data-page="home" hidden>
   <section class="hero">
+    <div>
     <h1>Split or steal?</h1>
     <p class="lead">Two players. Each round, both secretly choose to <strong class="c-split">split</strong> or <strong class="c-steal">steal</strong>.
       Then both choices are revealed and points are handed out. Now do that 200 times in a row.
       What's the smartest way to play?</p>
-    <div class="inline">
-      <a class="button primary" href="#play">Play against a bot</a>
-      <a class="button" href="#tournament" data-home-run="tournament">Run a tournament</a>
     </div>
+    <figure class="sample-game" aria-live="polite">
+      <figcaption>A real game from this app: two strategies, 20 rounds.</figcaption>
+      <div id="sampleGame"></div>
+      <div class="sg-foot">
+        <span><span class="sw split"></span> split &nbsp; <span class="sw steal"></span> steal</span>
+        <button type="button" id="sampleDeal">Deal another game</button>
+      </div>
+    </figure>
   </section>
 
   <section class="card">
@@ -190,7 +196,7 @@
       <button type="button" class="experiment" data-experiment="play">
         <strong>Can you tell which strategy you're up against?</strong><span>Play about 20 rounds against a hidden bot, then guess.</span></button>
     </div>
-    <p class="muted" style="margin-top:12px">Each one resets the settings to the standard ones before running.</p>
+    <p class="muted">Each one resets the settings to the standard ones before running.</p>
   </section>
 
   <section class="card">
@@ -280,7 +286,7 @@
       </div>
 
       <div data-panel="games" hidden>
-        <div class="inline" style="margin-bottom:10px">
+        <div class="inline" style="margin-bottom:12px">
           <label for="gameFilter" class="muted">Filter</label>
           <select id="gameFilter"></select>
           <button id="prevPage" type="button">‹ Prev</button>
@@ -340,7 +346,7 @@
         <span class="err" data-err="sweepValues2"></span>
       </div>
     </div>
-    <div class="actions" style="margin:14px 0 0">
+    <div class="actions" style="margin:16px 0 0">
       <button id="sweepBtn" type="button" class="primary" data-busy>Run sweep</button>
       <button id="sweepCancel" type="button" hidden>Cancel</button>
       <span id="sweepEstimate" class="muted"></span>
@@ -366,7 +372,7 @@
     <div id="sweepSummary" class="muted"></div>
     <p class="muted">Each cell: rank · points per round. Click a value to sort by it; "View" opens that tournament in full.</p>
     <div id="sweepTable" class="scroll"></div>
-    <h3 style="margin-top:22px">Points per round</h3>
+    <h3 style="margin-top:24px">Points per round</h3>
     <div class="inline" style="margin-bottom:8px">
       <span class="muted">Plot:</span>
       <button id="chartTop" type="button">Top 5</button>
@@ -413,7 +419,7 @@
       </div>
     </div>
     <span class="err" data-err="matchup"></span>
-    <div class="actions" style="margin:14px 0 0">
+    <div class="actions" style="margin:16px 0 0">
       <button id="mRun" type="button" class="primary" data-busy>Run matchup</button>
       <button id="mCancel" type="button" hidden>Cancel</button>
       <span id="mEstimate" class="muted"></span>
@@ -436,7 +442,7 @@
     <div id="mSummary" class="muted"></div>
     <div id="mTiles" class="tiles"></div>
     <div id="mOrient" class="scroll"></div>
-    <h3 style="margin-top:18px">Score difference per game (A − B)</h3>
+    <h3 style="margin-top:16px">Score difference per game (A − B)</h3>
     <div id="mChartWrap"><canvas id="mChart"></canvas></div>
     <div id="mInfo" class="muted">Hover over a bar to read it.</div>
   </section>
@@ -481,7 +487,7 @@
         </div>
       </div>
       <span class="err" data-err="evo"></span>
-      <div class="actions" style="margin:14px 0 0">
+      <div class="actions" style="margin:16px 0 0">
         <button id="evoRun" type="button" class="primary" data-busy>Run evolution</button>
         <strong id="evoStatus"></strong>
       </div>
@@ -494,13 +500,13 @@
 
     <div data-panel="mix" hidden>
       <p class="muted">Set how many players use each strategy. Every player meets every other player once.</p>
-      <div class="inline" style="margin-bottom:10px">
+      <div class="inline" style="margin-bottom:12px">
         <button id="mixOnes" type="button">All 1</button>
         <button id="mixZeros" type="button">All 0</button>
       </div>
       <div id="mixInputs" class="mix-inputs"></div>
       <span class="err" data-err="mix"></span>
-      <div class="actions" style="margin:14px 0 0">
+      <div class="actions" style="margin:16px 0 0">
         <button id="mixRun" type="button" class="primary" data-busy>Rank this population</button>
         <strong id="mixStatus"></strong>
       </div>
@@ -509,7 +515,7 @@
 
     <div data-panel="grid" hidden>
       <p class="muted">Each cell plays its 8 neighbours, then copies the best scorer among them (edges wrap around).</p>
-      <div class="inline" style="margin-bottom:10px">
+      <div class="inline" style="margin-bottom:12px">
         <label for="gridSize" class="muted">Size</label>
         <select id="gridSize">
           <option value="20">20 × 20</option>
@@ -566,7 +572,7 @@
       </div>
     </div>
     <span class="err" data-err="play"></span>
-    <div class="actions" style="margin:14px 0 0">
+    <div class="actions" style="margin:16px 0 0">
       <button id="playStart" type="button" class="primary">Start a game</button>
       <span id="playPayoffs" class="muted"></span>
     </div>

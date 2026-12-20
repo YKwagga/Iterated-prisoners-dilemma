@@ -25,12 +25,18 @@
 - 2026-12-21: Home page rewritten for people new to game theory, without spoiling results: headline question, the game in one minute (rules grid, why it's a dilemma, name origin, Golden Balls), why repetition matters (real-life examples), what a strategy is (4 examples), Axelrod's 1980 tournament (no winner named), guess-first experiments phrased as questions, a folded glossary, page tiles.
 - 2026-12-21: `.claude/launch.json` now tracked (user's request) so future sessions can serve and test the app; the rest of `.claude/` stays ignored. README rewritten (how to run, pages, adding a strategy, files). `.gitignore` excludes `.DS_Store` and `.claude/` except `launch.json`.
 
+- 2026-12-20: Design-polish pass (user asked for an audit against 20 "AI-slop" tells, then said go with all recommendations). Audit found: spacing off the 4 px grid, no product moment in the hero, near-identical page tiles, plain system sans with 600-weight headings, plus a pill badge. Also found a bug, live too: the first tournament run showed an empty results card because `setupTabs` opened the hidden Confidence tab.
+- 2026-12-20: Restyle done across the whole app (decisions below): serif type, green-tinted Ink, all spacing on the scale (script-checked), radius 12/8/4, quiet secondary buttons, 120 ms hover fades, and a hero panel showing one real engine-played game with "Deal another game". Results tab bug fixed. Engine untouched; 34/34 sanity checks pass in the browser; no console errors; no sideways overflow at 375 px. The head-to-head now scrolls sideways a little at 1280 px (4 px cell gaps instead of 2), with names pinned. Not committed yet.
+- 2026-12-20: At the user's request: removed the hero's "Play against a bot" and "Run a tournament" buttons (and their unused styles and handler); the active nav item no longer has the green underline (raised background only). The user asked for the Young Serif font; it is waiting on their OK to download the font file (see Open questions).
+- 2026-12-20: Fonts (user's choice): Young Serif for h1, h2 and the brand; Charter stack stays for body text, tables, labels and canvas (user: "Use charter for body text", which also avoids faux bold, since Young Serif has one weight). Young Serif is self-hosted in `fonts/` (`YoungSerif-Regular.ttf` + `OFL.txt`, downloaded with the user's OK from the google/fonts GitHub repo); no CDN, visitors never contact Google. Numbers use lining tabular figures. Scorecard still fits at 1280 px.
+
 ## Goal
 Vanilla JS/CSS IPD round-robin tournament app (no deps, no build, opens by double-clicking index.html) to explore which strategies do well under different payoffs, game lengths and noise; easy to extend with new strategies/features.
 
 ## Files
 - `index.html` — page markup only: app bar with page navigation, shared settings bar, one `<section class="view" data-page="…">` per page. Loads `style.css` and scripts in order: `strategies.js`, `custom-strategies.js`, `engine.js`, `sweep.js`, `analysis.js`, `evolution.js`, `play.js`, `ui-common.js`, then one `ui-<page>.js` per page.
 - `style.css` — all styling.
+- `fonts/` — Young Serif (headings and brand) and its licence.
 - `strategies.js` — the STRATEGIES array (add new strategies here only).
 - `custom-strategies.js` — no DOM: `CUSTOM_STRATEGIES`, `allStrategies()` (built-ins + customs; the UI uses it everywhere, sanity checks use built-ins only), memory-one strategies (`makeCustomStrategy` kind "memory1", presets), code strategies (kind "code", compiled with `new Function`, `Math.random` blocked via a proxied `Math`).
 - `engine.js` — game/tournament engine, no DOM code: `runTournament(settings, strategies)` → plain JSON results; `validateSettings`, `payoffWarnings`, `estimateTotalRounds`, `runSanityChecks()`.
@@ -111,3 +117,12 @@ Run with the engine in Node (script kept outside the project). 20 strategies, se
 
 ## Open questions
 (none)
+
+- 2026-12-20: Restyle decisions (user: "go with recommendations"):
+  - Whole app, not only Home (one stylesheet; the rules are app-wide). Content and section order unchanged; nothing deleted (nothing fake found).
+  - Font: system serif stack (Charter / Iowan Old Style / Sitka / Cambria / Georgia), one family for text, tables and canvas labels; monospace only for code. Chosen over a self-hosted font to keep zero dependencies and downloads. Headings weight 400–500, sentence case.
+  - Accent: the split green (from the game itself) for primary buttons, links, focus; red stays for stealing only. Background: dark neutral tinted toward that green. Depth from surface steps; hairlines 8–10% white; no shadows/glows.
+  - Spacing only from 4, 8, 12, 16, 24, 32, 48, 64, 96. Radius 12 for cards and tiles, 8 for buttons, inputs and tags (custom-strategy pill badge becomes a tag); tiny data cells 4.
+  - One primary and one quiet (transparent, hairline) secondary. Motion only on hover/focus: colour fades, 120 ms ease-out, off with prefers-reduced-motion.
+  - Bright moment: the hero shows one real 20-round game between two random built-in strategies, run by the engine (fresh random seed per deal, UI only), with a "Deal another game" button. Shows the product's output without naming any tournament winner.
+  - Bug fix: `setupTabs` opens the first visible tab.

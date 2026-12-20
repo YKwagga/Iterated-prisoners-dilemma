@@ -235,7 +235,7 @@ function drawSweepChart() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, L.W, L.H);
   const muted = themeColor("--muted"), grid = themeColor("--border");
-  ctx.font = "11px system-ui, sans-serif";
+  ctx.font = `12px ${CANVAS_FONT}`;
   ctx.lineWidth = 1;
   // Y grid and labels.
   ctx.textAlign = "right"; ctx.textBaseline = "middle";

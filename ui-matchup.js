@@ -153,7 +153,7 @@ function drawMatchupChart() {
   ctx.clearRect(0, 0, L.W, L.H);
   const muted = themeColor("--muted"), grid = themeColor("--border");
   const C = { pos: themeColor("--split"), neg: themeColor("--steal"), zero: themeColor("--muted"), text: themeColor("--text") };
-  ctx.font = "11px system-ui, sans-serif";
+  ctx.font = `12px ${CANVAS_FONT}`;
   // Y axis: game counts.
   ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.lineWidth = 1;
   for (let k = 0; k <= 4; k++) {

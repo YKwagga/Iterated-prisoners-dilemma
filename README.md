@@ -58,6 +58,7 @@ comment at the top of `strategies.js` explains each one.
 | File | Contents |
 |---|---|
 | `index.html`, `style.css` | Page markup and styling |
+| `fonts/` | Young Serif (headings), served with the app; licence in `fonts/OFL.txt` |
 | `strategies.js` | Built-in strategies |
 | `custom-strategies.js` | Memory-one and code-editor strategies |
 | `engine.js` | Game and tournament engine (`runTournament`) and sanity checks; no page code |
