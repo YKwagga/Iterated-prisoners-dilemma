@@ -57,3 +57,4 @@ comment at the top of `strategies.js` explains each one.
 | `sweep.js`, `analysis.js`, `evolution.js`, `play.js` | Sweeps and maps, confidence runs and matchups, evolution models, play against a bot; no page code |
 | `ui-common.js`, `ui-*.js` | Shared page code, then one file per page |
 | `context.md` | Design decisions and project history |
+| `.claude/launch.json` | Local test server for Claude Code sessions (`python3 -m http.server 8765`); not needed to use the app |

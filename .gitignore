@@ -1,5 +1,6 @@
 # macOS
 .DS_Store
 
-# Local Claude Code tooling (test-server config), not needed to use the app
-.claude/
+# Claude Code: keep the shared test-server config, ignore personal/local files
+.claude/*
+!.claude/launch.json
