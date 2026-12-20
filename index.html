@@ -119,16 +119,17 @@
 <section class="view home" data-page="home" hidden>
   <section class="hero">
     <h1>Split or steal?</h1>
-    <p class="lead">Two players meet again and again. Each round, both secretly choose to <strong class="c-split">split</strong> or <strong class="c-steal">steal</strong>.
-      Which strategy comes out on top over many rounds?</p>
+    <p class="lead">Two players. Each round, both secretly choose to <strong class="c-split">split</strong> or <strong class="c-steal">steal</strong>.
+      Then both choices are revealed and points are handed out. Now do that 200 times in a row.
+      What's the smartest way to play?</p>
     <div class="inline">
-      <a class="button primary" href="#tournament" data-home-run="tournament">Run a tournament</a>
-      <a class="button" href="#play" data-home-run="play">Play against a bot</a>
+      <a class="button primary" href="#play">Play against a bot</a>
+      <a class="button" href="#tournament" data-home-run="tournament">Run a tournament</a>
     </div>
   </section>
 
   <section class="card">
-    <h2>The game</h2>
+    <h2>The game in one minute</h2>
     <div class="home-game">
       <table class="payoff" aria-label="Points per round: yours, then theirs">
         <tr><th></th><th>They split</th><th>They steal</th></tr>
@@ -136,38 +137,83 @@
         <tr><th>You steal</th><td class="po-dc">5 · 0</td><td class="po-dd">1 · 1</td></tr>
       </table>
       <div class="home-text">
-        <p>Points per round, yours first. Whatever the other player does, stealing earns you more <em>this</em> round,
-          yet two stealers end up with 1 point each instead of 3. That's the dilemma.</p>
-        <p>Played once, stealing is the safe bet. Played over many rounds, players can reward and punish each other,
-          so cooperating can pay off. This app pits 20 strategies against each other (Tit for Tat, Grim Trigger, Pavlov and more)
-          and lets you change the rules to see which ones hold up.</p>
-        <p class="muted">The numbers above are the standard ones; change them, the game length and the amount of noise under <strong>Edit settings</strong> on any page.</p>
+        <p>If you both split, you each get 3 points. If you both steal, you each get just 1.
+          But if one steals while the other splits, the stealer gets 5 and the splitter gets nothing.</p>
+        <p>Think it through from your side. If the other player splits, stealing gets you 5 instead of 3.
+          If they steal, stealing gets you 1 instead of 0. Either way, stealing pays more.
+          But if both of you think like that, you both end up with 1 point instead of 3:
+          what's best for each player alone is worse for both together.</p>
+        <p>That's the <strong>Prisoner's Dilemma</strong>. The name comes from a story about two suspects questioned separately,
+          each tempted to betray the other. You may know it from the TV game show <em>Golden Balls</em>.</p>
+        <p class="muted">(Points per round, yours first. These are the standard numbers; you can change them under Edit settings on the other pages.)</p>
       </div>
     </div>
   </section>
 
+  <section class="card home-prose">
+    <h2>Why play it again and again?</h2>
+    <p>Played once, there's no tomorrow, so there's no reason to be nice. But when you'll meet again,
+      what you do now affects how the other player treats you later. You can reward, punish, forgive or hold a grudge.</p>
+    <p>The same pattern shows up in real life: neighbours, business partners, rival shops setting prices, countries,
+      even animals sharing food. The question this app explores: <strong>when the game repeats, which approach works best?</strong></p>
+  </section>
+
+  <section class="card home-prose">
+    <h2>What's a strategy?</h2>
+    <p>A strategy is a simple rule for choosing your move, based on what's happened so far. For example:</p>
+    <ul class="strategy-examples">
+      <li><strong>Always Split:</strong> trusting, no matter what.</li>
+      <li><strong>Always Steal:</strong> never trusts anyone.</li>
+      <li><strong>Tit for Tat:</strong> starts friendly, then copies whatever the other player did last round.</li>
+      <li><strong>Grim Trigger:</strong> friendly until betrayed once, then never forgives.</li>
+    </ul>
+    <p>This app has 20 of them, from simple to sneaky, and you can <a href="#strategies">build your own</a>.</p>
+  </section>
+
+  <section class="card home-prose">
+    <h2>Where this comes from</h2>
+    <p>In 1980, political scientist Robert Axelrod invited experts to send in computer programs to play this game
+      against each other, in a round-robin tournament just like the one here. The results surprised a lot of people.
+      This app lets you run that kind of tournament yourself, change the rules, and see what happens.</p>
+  </section>
+
   <section class="card">
     <h2>Try this</h2>
-    <p class="muted">Each one sets up the standard settings, runs, and takes you to the result.</p>
+    <p class="muted">Make a guess first, then click to find out.</p>
     <div class="experiments">
       <button type="button" class="experiment" data-experiment="default">
-        <strong>Run the standard tournament</strong><span>Every strategy plays every other for 200 rounds. The "nice" ones that never steal first come out on top.</span></button>
+        <strong>Who wins when every strategy plays every other one?</strong><span>Runs the standard tournament: 20 strategies, 200 rounds per game.</span></button>
       <button type="button" class="experiment" data-experiment="noise">
-        <strong>Add 5% mistakes</strong><span>Now and then a move is flipped by accident. Watch Tit for Tat slip and forgiving strategies rise.</span></button>
+        <strong>What if players sometimes make mistakes?</strong><span>The same tournament, but 5% of moves come out the opposite of what was intended.</span></button>
       <button type="button" class="experiment" data-experiment="evolution">
-        <strong>Let them evolve</strong><span>Winners multiply each generation. The exploiters die out within about 25 generations.</span></button>
+        <strong>If winners have more offspring, who's left after 200 generations?</strong><span>Each generation, strategies grow or shrink according to how well they score.</span></button>
       <button type="button" class="experiment" data-experiment="play">
-        <strong>Play a mystery bot</strong><span>Play about 20 rounds against a hidden strategy, then guess which one it was.</span></button>
+        <strong>Can you tell which strategy you're up against?</strong><span>Play about 20 rounds against a hidden bot, then guess.</span></button>
     </div>
+    <p class="muted" style="margin-top:12px">Each one resets the settings to the standard ones before running.</p>
+  </section>
+
+  <section class="card">
+    <details class="glossary">
+      <summary><h2>Words you'll see</h2></summary>
+      <dl>
+        <dt>Round and game</dt><dd>A round is one choice each. A game is a run of rounds between the same two players.</dd>
+        <dt>Tournament</dt><dd>Everyone plays everyone. Strategies are ranked by their average points per round.</dd>
+        <dt>Mistakes (noise)</dt><dd>Sometimes a move comes out the opposite of what the player intended.</dd>
+        <dt>Misperception</dt><dd>Sometimes a player sees the other player's move wrongly.</dd>
+        <dt>Hidden length</dt><dd>Nobody knows which round will be the last.</dd>
+        <dt>Seed</dt><dd>A number that fixes the luck, so the same settings always give the same result.</dd>
+      </dl>
+    </details>
   </section>
 
   <section class="card">
     <h2>What's here</h2>
     <div class="tiles-nav">
-      <a href="#tournament"><strong>Tournament</strong><span>Every selected strategy plays every other. See who wins and why.</span></a>
+      <a href="#tournament"><strong>Tournament</strong><span>Every selected strategy plays every other one. See the scores, the head-to-heads and every game.</span></a>
       <a href="#sweep"><strong>Sweep</strong><span>Change one setting step by step, or map two at once.</span></a>
-      <a href="#matchup"><strong>Matchup</strong><span>Two strategies, a thousand games: how lopsided is it?</span></a>
-      <a href="#evolution"><strong>Evolution</strong><span>Let winners multiply over generations, or spread across a grid.</span></a>
+      <a href="#matchup"><strong>Matchup</strong><span>Two strategies, a thousand games: how do they fare?</span></a>
+      <a href="#evolution"><strong>Evolution</strong><span>Let strategies multiply over generations, or spread across a grid.</span></a>
       <a href="#play"><strong>Play</strong><span>Play a bot yourself, then guess which strategy it was.</span></a>
       <a href="#strategies"><strong>Strategies</strong><span>Choose who plays, tweak them, or build your own.</span></a>
     </div>
