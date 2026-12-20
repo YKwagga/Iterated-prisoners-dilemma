@@ -40,7 +40,6 @@ Vanilla JS/CSS IPD round-robin tournament app (no deps, no build, opens by doubl
 ## Files
 - `index.html` — page markup only: app bar with page navigation, shared settings bar, one `<section class="view" data-page="…">` per page. Loads `style.css` and scripts in order: `strategies.js`, `custom-strategies.js`, `engine.js`, `sweep.js`, `analysis.js`, `evolution.js`, `play.js`, `ui-common.js`, then one `ui-<page>.js` per page.
 - `style.css` — all styling.
-- `fonts/` — Young Serif (headings and brand) and its licence.
 - `strategies.js` — the STRATEGIES array (add new strategies here only).
 - `custom-strategies.js` — no DOM: `CUSTOM_STRATEGIES`, `allStrategies()` (built-ins + customs; the UI uses it everywhere, sanity checks use built-ins only), memory-one strategies (`makeCustomStrategy` kind "memory1", presets), code strategies (kind "code", compiled with `new Function`, `Math.random` blocked via a proxied `Math`).
 - `engine.js` — game/tournament engine, no DOM code: `runTournament(settings, strategies)` → plain JSON results; `validateSettings`, `payoffWarnings`, `estimateTotalRounds`, `runSanityChecks()`.
@@ -130,3 +129,10 @@ Run with the engine in Node (script kept outside the project). 20 strategies, se
   - Payoff table: caption, scope on headers, a spoken "You 3, them 3" per cell.
   - Phone nav (under 600 px): one sideways-scrolling row; the active page is scrolled into view.
   - The three short prose sections lose their card boxes (hairline-separated text); order unchanged.
+
+- 2026-12-20: Revamp to an early-2000s, paper look: user chose direction C, a typewritten handout, with recommendations for the rest:
+  - Whole app. Light manila paper with a faint grain (CSS/SVG only, no image files), sheets of lighter paper with thin solid borders and square corners, dashed rules.
+  - Courier New (typewriter) throughout; prose kept to a readable line length. The hero heading is stamped in red capitals, other headings ink capitals. Young Serif and `fonts/` removed (git keeps them). Period-true but tasteful: no hit counters, guestbooks or fake badges.
+  - Colours retuned for paper: ink text, ballpoint-blue links (visited purple), split green and steal red deepened; heat scale, chart series and canvas colours made light-paper friendly. Steal stripe kept.
+  - Earlier rules kept: spacing scale, one primary button, motion only on interaction. Changed: square corners instead of 12/8 px radii; paper grain and dashed rules allowed as period effects.
+  - 2026-12-20 status: built and tested locally (all pages, 1280/768/375 px, 34/34 sanity checks, no console errors). Text contrast on paper checked; split, two chart inks darkened to pass 4.5:1. Scorecard cells tightened to fit the wider typewriter font. Evolution colours muted to ink tones (ui-evolution.js). Hints inside headings stay lower case. The canvas game viewer still marks steal by colour only. Committed and pushed.

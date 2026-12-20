@@ -9,9 +9,9 @@
 const evo = { table: null, key: null, result: null, hoverGen: -1, mixCopies: {}, grid: null, timer: null, pending: null };
 
 // One colour per strategy, spread round the colour wheel (golden angle) so
-// neighbours in the list look different.
+// neighbours in the list look different. Muted, ink-like tones that read on paper.
 function strategyColor(i) {
-  return `hsl(${Math.round((i * 137.508) % 360)}, 58%, ${i % 2 ? 66 : 56}%)`;
+  return `hsl(${Math.round((i * 137.508) % 360)}, 42%, ${i % 2 ? 56 : 44}%)`;
 }
 
 // ---- Expected-score table (one tournament, cached) ---------------------------------
