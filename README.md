@@ -5,9 +5,12 @@ Iterated Prisoner's Dilemma under different payoffs, game lengths and noise.
 Plain HTML, CSS and JavaScript: no build step, no frameworks, no server and no
 external libraries.
 
+**Try it online: https://ykwagga.github.io/Iterated-prisoners-dilemma/**
+
 ## Running it
 
-Open `index.html` in a browser (double-click it). That's it.
+Use the link above, or download the repo and open `index.html` in a browser
+(double-click it). Nothing to install.
 
 ## Pages
 

@@ -19,6 +19,7 @@
 - 2026-12-21: Phase 5 done (all 5 phases complete): adjustable settings on 7 built-in strategies (sweepable), memory-one builder and code editor under "Custom strategies" on the Strategies page, saved in localStorage (`ipd.customStrategies`), usable on every page. With default strategy settings results are identical to the old engine (descriptions aside). 34/34 sanity checks pass.
 
 - 2026-12-21: Project put under git with remote https://github.com/YKwagga/Iterated-prisoners-dilemma, committed on main on top of the repo's initial commit; the user pushed it (this machine had no saved GitHub login for Claude to push with).
+- 2026-12-21: Live on GitHub Pages (user enabled it: deploy from branch main, root) at https://ykwagga.github.io/Iterated-prisoners-dilemma/. Checked live: all 16 files load, every page works, 34/34 sanity checks pass. README links to it.
 - 2026-12-21: `.claude/launch.json` now tracked (user's request) so future sessions can serve and test the app; the rest of `.claude/` stays ignored. README rewritten (how to run, pages, adding a strategy, files). `.gitignore` excludes `.DS_Store` and `.claude/` except `launch.json`.
 
 ## Goal
