@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterated Prisoner's Dilemma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <span class="brand">Iterated Prisoner's Dilemma</span>
+    <nav id="nav" aria-label="Pages"></nav>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- Shared settings: a one-line summary that opens into the full form. -->
+<section id="settingsBar" class="card settings-bar">
+  <div class="settings-head">
+    <div id="settingsLine" class="settings-line"></div>
+    <button id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsBody">Edit settings</button>
+  </div>
+  <div id="settingsBody" hidden>
+    <h3>Game</h3>
+    <div class="grid">
+      <div class="field full">
+        <label for="preset">Preset</label>
+        <div class="inline"><select id="preset"></select> <span id="presetAbout" class="hint-line"></span></div>
+      </div>
+      <div class="field">
+        <label for="payT" title="Points for stealing while the other player splits">T · steal vs split</label>
+        <input id="payT" type="number" step="any" value="5">
+        <span class="err" data-err="payoffs.T"></span>
+      </div>
+      <div class="field">
+        <label for="payR" title="Points each when both split">R · both split</label>
+        <input id="payR" type="number" step="any" value="3">
+        <span class="err" data-err="payoffs.R"></span>
+      </div>
+      <div class="field">
+        <label for="payP" title="Points each when both steal">P · both steal</label>
+        <input id="payP" type="number" step="any" value="1">
+        <span class="err" data-err="payoffs.P"></span>
+      </div>
+      <div class="field">
+        <label for="payS" title="Points for splitting while the other player steals">S · split vs steal</label>
+        <input id="payS" type="number" step="any" value="0">
+        <span class="err" data-err="payoffs.S"></span>
+      </div>
+    </div>
+    <div id="payoffWarn" class="note warn" hidden></div>
+
+    <h3>Games</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="rounds">Rounds per game (N)</label>
+        <input id="rounds" type="number" min="1" max="10000" step="1" value="200">
+        <span class="err" data-err="rounds"></span>
+      </div>
+      <div class="field wide">
+        <label for="lengthMode" title="Hidden: after each round the game ends with probability 1/N, so strategies can't know when it ends">Match length</label>
+        <select id="lengthMode">
+          <option value="fixed">Fixed: exactly N rounds</option>
+          <option value="hidden">Hidden: ends with probability 1/N after each round</option>
+        </select>
+        <span class="err" data-err="lengthMode"></span>
+      </div>
+      <div class="field">
+        <label for="reps" title="Each pairing is played this many times and the results averaged">Repetitions per pairing</label>
+        <input id="reps" type="number" min="1" max="100" step="1" value="1">
+        <span class="err" data-err="repetitions"></span>
+      </div>
+      <div class="field wide">
+        <label for="noiseNum" title="Chance that a chosen move is flipped before it is played">Mistakes (noise)</label>
+        <div class="inline">
+          <input id="noiseRange" type="range" min="0" max="50" step="0.5" value="0" aria-label="Noise slider">
+          <input id="noiseNum" type="number" min="0" max="50" step="0.5" value="0"> <span class="muted">%</span>
+        </div>
+        <span class="err" data-err="noise"></span>
+      </div>
+      <div class="field">
+        <label for="noiseMode" title="Applies to mistakes and misperception. One side only: each pairing is played twice, once with each strategy erring">Errors apply to</label>
+        <select id="noiseMode">
+          <option value="both">Both players</option>
+          <option value="one-side">One side only</option>
+        </select>
+        <span class="err" data-err="noiseMode"></span>
+      </div>
+      <div class="field wide">
+        <label for="percNum" title="Chance that a player sees the other player's move wrongly (the move itself is played as chosen)">Misperception</label>
+        <div class="inline">
+          <input id="percRange" type="range" min="0" max="50" step="0.5" value="0" aria-label="Misperception slider">
+          <input id="percNum" type="number" min="0" max="50" step="0.5" value="0"> <span class="muted">%</span>
+        </div>
+        <span class="err" data-err="perception"></span>
+      </div>
+      <div class="field wide">
+        <label for="seed">Random seed</label>
+        <div class="inline">
+          <input id="seed" type="text">
+          <button id="newSeed" type="button">New seed</button>
+        </div>
+        <span class="err" data-err="seed"></span>
+      </div>
+      <div class="field">
+        <span class="label">Self-play</span>
+        <label class="check"><input id="selfPlay" type="checkbox" checked> Include self-play</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="errorBox" class="note error" hidden></div>
+
+<!-- ===== Tournament ===== -->
+<section class="view" data-page="tournament">
+  <div class="actions">
+    <button id="runBtn" type="button" class="primary" data-busy>Run tournament</button>
+    <label class="inline-field" title="Run the same tournament with several seeds to see how much the ranking depends on luck">Seeds
+      <input id="seeds" type="number" min="1" max="20" step="1" value="1"></label>
+    <button id="runCancel" type="button" hidden>Cancel</button>
+    <span class="err" data-err="seeds"></span>
+    <span id="estimate" class="muted"></span>
+    <strong id="status"></strong>
+  </div>
+  <div id="bigRun" class="note warn" hidden>
+    <span id="bigRunMsg"></span>
+    <div class="inline">
+      <button id="runAnyway" type="button" data-busy>Run anyway</button>
+      <button id="bigRunCancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <div id="resultsSection" hidden>
+    <section class="card">
+      <div class="card-head">
+        <h2>Results</h2>
+        <div class="inline">
+          <button id="dlCsv" type="button">Scorecard CSV</button>
+          <button id="dlJson" type="button">Full results JSON</button>
+        </div>
+      </div>
+      <div id="settingsSummary" class="muted"></div>
+      <div id="seedNote" class="muted" hidden></div>
+      <ul id="highlights" class="highlights"></ul>
+    </section>
+
+    <section class="card">
+      <div class="tabs" role="tablist" data-tabs="results">
+        <button type="button" class="tab" role="tab" data-tab="confidence" hidden>Confidence</button>
+        <button type="button" class="tab" role="tab" data-tab="scorecard">Scorecard</button>
+        <button type="button" class="tab" role="tab" data-tab="matrix">Head-to-head</button>
+        <button type="button" class="tab" role="tab" data-tab="games">Games</button>
+      </div>
+
+      <div data-panel="confidence" hidden>
+        <p id="confNote" class="muted"></p>
+        <div id="confTable" class="scroll"></div>
+      </div>
+
+      <div data-panel="scorecard">
+        <p class="muted">Ranked by average points per round. Click a column header to sort.</p>
+        <div id="scorecard" class="scroll"></div>
+      </div>
+
+      <div data-panel="matrix" hidden>
+        <p id="matrixNote" class="muted"></p>
+        <div id="matrix"></div>
+      </div>
+
+      <div data-panel="games" hidden>
+        <div class="inline" style="margin-bottom:10px">
+          <label for="gameFilter" class="muted">Filter</label>
+          <select id="gameFilter"></select>
+          <button id="prevPage" type="button">‹ Prev</button>
+          <span id="pageInfo" class="muted"></span>
+          <button id="nextPage" type="button">Next ›</button>
+        </div>
+        <div id="gameList" class="scroll"></div>
+
+        <div id="viewer" class="viewer" hidden>
+          <h3 id="viewerTitle">Game</h3>
+          <div class="inline legend">
+            <span><span class="sw split"></span> split</span>
+            <span><span class="sw steal"></span> steal</span>
+            <span class="muted" title="A dot and a white bar underneath mark a move flipped by noise">● flipped by noise</span>
+            <span class="muted" title="An amber outline and bar mark a move the other player saw wrongly"><span class="sw misread"></span> seen wrongly</span>
+            <label for="zoom" class="muted" style="margin-left:auto">Square width</label>
+            <select id="zoom">
+              <option value="12">12 px</option>
+              <option value="8">8 px</option>
+              <option value="4">4 px</option>
+              <option value="2">2 px</option>
+              <option value="1">1 px</option>
+            </select>
+          </div>
+          <div id="viewerWrap">
+            <div id="viewerLabels"></div>
+            <div id="vScroller"><div id="vSpacer"><canvas id="vCanvas"></canvas></div></div>
+          </div>
+          <div id="vInfo" class="muted">Hover over the squares to see each round.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== Sweep ===== -->
+<section class="view" data-page="sweep" hidden>
+  <section class="card">
+    <h2>Sweep <span class="hint" title="Runs one tournament per value, with the same seed; everything else comes from the settings bar">one tournament per value</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="sweepParam">Setting to vary</label>
+        <select id="sweepParam"></select>
+      </div>
+      <div class="field wide">
+        <label for="sweepValues">Values, separated by commas</label>
+        <input id="sweepValues" type="text">
+        <span class="err" data-err="sweepValues"></span>
+      </div>
+      <div class="field">
+        <label for="sweepParam2" title="Pick a second setting to draw a map: one tournament per combination of values">Second setting (map)</label>
+        <select id="sweepParam2"></select>
+      </div>
+      <div class="field wide" id="sweepValues2Field" hidden>
+        <label for="sweepValues2">Second values</label>
+        <input id="sweepValues2" type="text">
+        <span class="err" data-err="sweepValues2"></span>
+      </div>
+    </div>
+    <div class="actions" style="margin:14px 0 0">
+      <button id="sweepBtn" type="button" class="primary" data-busy>Run sweep</button>
+      <button id="sweepCancel" type="button" hidden>Cancel</button>
+      <span id="sweepEstimate" class="muted"></span>
+      <strong id="sweepStatus"></strong>
+    </div>
+    <div id="sweepBig" class="note warn" hidden>
+      <span id="sweepBigMsg"></span>
+      <div class="inline">
+        <button id="sweepAnyway" type="button" data-busy>Run anyway</button>
+        <button id="sweepBigCancel" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sweepResults" class="card" hidden>
+    <div class="card-head">
+      <h2 id="sweepTitle">Sweep results</h2>
+      <div class="inline">
+        <button id="sweepCsv" type="button">Sweep CSV</button>
+        <button id="sweepJson" type="button">Sweep JSON</button>
+      </div>
+    </div>
+    <div id="sweepSummary" class="muted"></div>
+    <p class="muted">Each cell: rank · points per round. Click a value to sort by it; "View" opens that tournament in full.</p>
+    <div id="sweepTable" class="scroll"></div>
+    <h3 style="margin-top:22px">Points per round</h3>
+    <div class="inline" style="margin-bottom:8px">
+      <span class="muted">Plot:</span>
+      <button id="chartTop" type="button">Top 5</button>
+      <button id="chartNone" type="button">None</button>
+    </div>
+    <div id="chartPicker" class="chart-picker"></div>
+    <div id="chartWrap"><canvas id="sweepChart"></canvas></div>
+    <div id="chartInfo" class="muted">Hover over the chart to read values.</div>
+  </section>
+
+  <section id="mapResults" class="card" hidden>
+    <div class="card-head">
+      <h2 id="mapTitle">Map</h2>
+      <div class="inline">
+        <label for="mapColour" class="muted">Show</label>
+        <select id="mapColour"></select>
+        <button id="mapCsv" type="button">Map CSV</button>
+        <button id="mapJson" type="button">Map JSON</button>
+      </div>
+    </div>
+    <div id="mapSummary" class="muted"></div>
+    <p class="muted">Each cell is one tournament. Hover for its top 3; click to open it in full.</p>
+    <div id="mapTable" class="scroll"></div>
+    <div id="mapLegend" class="chart-picker" style="margin-top:12px"></div>
+  </section>
+</section>
+
+<!-- ===== Matchup ===== -->
+<section class="view" data-page="matchup" hidden>
+  <section class="card">
+    <h2>Matchup <span class="hint" title="Uses the shared settings; self-play is used when both strategies are the same">many games between two strategies</span></h2>
+    <div class="grid">
+      <div class="field wide">
+        <label for="mA">Strategy A</label>
+        <select id="mA"></select>
+      </div>
+      <div class="field wide">
+        <label for="mB">Strategy B</label>
+        <select id="mB"></select>
+      </div>
+      <div class="field">
+        <label for="mGames" title="Number of repetitions; in one-side error mode each one plays both orientations">Games</label>
+        <input id="mGames" type="number" min="1" max="5000" step="1" value="1000">
+      </div>
+    </div>
+    <span class="err" data-err="matchup"></span>
+    <div class="actions" style="margin:14px 0 0">
+      <button id="mRun" type="button" class="primary" data-busy>Run matchup</button>
+      <button id="mCancel" type="button" hidden>Cancel</button>
+      <span id="mEstimate" class="muted"></span>
+      <strong id="mStatus"></strong>
+    </div>
+    <div id="mBig" class="note warn" hidden>
+      <span id="mBigMsg"></span>
+      <div class="inline">
+        <button id="mAnyway" type="button" data-busy>Run anyway</button>
+        <button id="mBigCancel" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="mResults" class="card" hidden>
+    <div class="card-head">
+      <h2 id="mTitle">Matchup</h2>
+      <button id="mJson" type="button">Matchup JSON</button>
+    </div>
+    <div id="mSummary" class="muted"></div>
+    <div id="mTiles" class="tiles"></div>
+    <div id="mOrient" class="scroll"></div>
+    <h3 style="margin-top:18px">Score difference per game (A − B)</h3>
+    <div id="mChartWrap"><canvas id="mChart"></canvas></div>
+    <div id="mInfo" class="muted">Hover over a bar to read it.</div>
+  </section>
+</section>
+
+<!-- ===== Evolution ===== -->
+<section class="view" data-page="evolution" hidden>
+  <section class="card">
+    <div class="card-head">
+      <h2>Strategies over time</h2>
+      <span id="evoSource" class="muted"></span>
+    </div>
+    <p class="muted" title="One tournament of the selected strategies with the shared settings (self-play always on) gives each pairing's expected score; it is recomputed when the settings change">
+      Uses each pairing's expected score from one tournament of the selected strategies.</p>
+    <div id="evoBig" class="note warn" hidden>
+      <span id="evoBigMsg"></span>
+      <div class="inline">
+        <button id="evoAnyway" type="button" data-busy>Run anyway</button>
+        <button id="evoBigCancel" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" data-tabs="evo">
+      <button type="button" class="tab" role="tab" data-tab="evolution">Evolution</button>
+      <button type="button" class="tab" role="tab" data-tab="mix">Population mix</button>
+      <button type="button" class="tab" role="tab" data-tab="grid">Spatial grid</button>
+    </div>
+
+    <div data-panel="evolution">
+      <p class="muted">Each generation, strategies that score well against the current population grow and weak ones shrink.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="evoGens">Generations</label>
+          <input id="evoGens" type="number" min="1" max="5000" step="1" value="200">
+        </div>
+        <div class="field wide">
+          <label for="evoStart">Starting population</label>
+          <select id="evoStart">
+            <option value="equal">Equal shares</option>
+            <option value="mix">Copies from the Population mix tab</option>
+          </select>
+        </div>
+      </div>
+      <span class="err" data-err="evo"></span>
+      <div class="actions" style="margin:14px 0 0">
+        <button id="evoRun" type="button" class="primary" data-busy>Run evolution</button>
+        <strong id="evoStatus"></strong>
+      </div>
+      <div id="evoResults" hidden>
+        <div id="evoChartWrap"><canvas id="evoChart"></canvas></div>
+        <div id="evoInfo" class="muted">Hover over the chart to read the shares.</div>
+        <div id="evoTable" class="scroll"></div>
+      </div>
+    </div>
+
+    <div data-panel="mix" hidden>
+      <p class="muted">Set how many players use each strategy. Every player meets every other player once.</p>
+      <div class="inline" style="margin-bottom:10px">
+        <button id="mixOnes" type="button">All 1</button>
+        <button id="mixZeros" type="button">All 0</button>
+      </div>
+      <div id="mixInputs" class="mix-inputs"></div>
+      <span class="err" data-err="mix"></span>
+      <div class="actions" style="margin:14px 0 0">
+        <button id="mixRun" type="button" class="primary" data-busy>Rank this population</button>
+        <strong id="mixStatus"></strong>
+      </div>
+      <div id="mixResults" class="scroll"></div>
+    </div>
+
+    <div data-panel="grid" hidden>
+      <p class="muted">Each cell plays its 8 neighbours, then copies the best scorer among them (edges wrap around).</p>
+      <div class="inline" style="margin-bottom:10px">
+        <label for="gridSize" class="muted">Size</label>
+        <select id="gridSize">
+          <option value="20">20 × 20</option>
+          <option value="30">30 × 30</option>
+          <option value="40" selected>40 × 40</option>
+          <option value="60">60 × 60</option>
+        </select>
+        <label for="gridSpeed" class="muted">Speed</label>
+        <select id="gridSpeed">
+          <option value="500">Slow</option>
+          <option value="150" selected>Normal</option>
+          <option value="30">Fast</option>
+        </select>
+        <button id="gridReset" type="button" data-busy>New grid</button>
+        <button id="gridStepBtn" type="button">Step</button>
+        <button id="gridPlay" type="button" class="primary">Play</button>
+        <strong id="gridStatus"></strong>
+      </div>
+      <div class="grid-layout">
+        <canvas id="gridCanvas"></canvas>
+        <div id="gridLegend" class="grid-legend"></div>
+      </div>
+      <div id="gridInfo" class="muted">Hover over a cell to see its strategy.</div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== Play ===== -->
+<section class="view" data-page="play" hidden>
+  <section class="card" id="playSetup">
+    <div class="card-head">
+      <h2>Play against a bot</h2>
+      <span id="playSession" class="muted"></span>
+    </div>
+    <div class="grid">
+      <div class="field wide">
+        <label for="playBot">Opponent</label>
+        <select id="playBot"></select>
+      </div>
+      <div class="field">
+        <label for="playRounds" title="In hidden mode this is the average length">Rounds</label>
+        <input id="playRounds" type="number" min="1" max="100" step="1" value="20">
+      </div>
+      <div class="field wide">
+        <label for="playLength">Game length</label>
+        <select id="playLength">
+          <option value="hidden">Hidden: ends at random (you can't time the last round)</option>
+          <option value="fixed">Fixed: you and the bot know when it ends</option>
+        </select>
+      </div>
+      <div class="field wide">
+        <span class="label">Errors</span>
+        <label class="check"><input id="playErrors" type="checkbox"> <span id="playErrorsLabel">Use the mistakes and misperception from the settings</span></label>
+      </div>
+    </div>
+    <span class="err" data-err="play"></span>
+    <div class="actions" style="margin:14px 0 0">
+      <button id="playStart" type="button" class="primary">Start a game</button>
+      <span id="playPayoffs" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="card" id="playBoard" hidden>
+    <div class="card-head">
+      <h2 id="playTitle">Round 1</h2>
+      <strong id="playScore"></strong>
+    </div>
+    <p id="playLast" class="muted">Choose your move. Keyboard: S = split, X = steal.</p>
+    <div id="playButtons" class="inline">
+      <button id="playSplit" type="button" class="move split">Split <kbd>S</kbd></button>
+      <button id="playSteal" type="button" class="move steal">Steal <kbd>X</kbd></button>
+    </div>
+    <div class="play-history">
+      <div class="play-row"><span class="play-label">You</span><div id="playYou" class="squares"></div></div>
+      <div class="play-row"><span id="playBotLabel" class="play-label">Bot</span><div id="playThem" class="squares"></div></div>
+    </div>
+    <div id="playEnd" hidden>
+      <h3 id="playEndTitle">Game over</h3>
+      <p id="playEndText"></p>
+      <div id="playGuessRow" class="inline">
+        <label for="playGuess" class="muted">Which strategy was it?</label>
+        <select id="playGuess"></select>
+        <button id="playReveal" type="button" class="primary">Reveal</button>
+      </div>
+      <div id="playVerdict"></div>
+      <div class="inline" style="margin-top:12px">
+        <button id="playAgain" type="button" class="primary" hidden>Play again</button>
+        <span id="playLegend" class="muted" hidden><span class="sq split flip"></span> flipped by a mistake · <span class="sq split misread"></span> seen wrongly by the other player</span>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== Strategies ===== -->
+<section class="view" data-page="strategies" hidden>
+  <section class="card">
+    <div class="card-head">
+      <h2>Strategies <span id="stratCount" class="hint"></span></h2>
+      <div class="inline">
+        <button id="selAll" type="button">Select all</button>
+        <button id="selNone" type="button">Select none</button>
+        <button id="paramsReset" type="button" title="Put every strategy setting back to its default">Reset settings</button>
+      </div>
+    </div>
+    <span class="err" data-err="strategies"></span>
+    <div id="strategyList" class="strat-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Custom strategies <span class="hint" title="Stored in this browser only; they join tournaments like the built-in ones">saved in this browser</span></h2>
+    </div>
+    <div id="customNote" class="note error" hidden></div>
+    <div class="tabs" role="tablist" data-tabs="custom">
+      <button type="button" class="tab" role="tab" data-tab="m1">Memory-one builder</button>
+      <button type="button" class="tab" role="tab" data-tab="code">Code editor</button>
+    </div>
+
+    <div data-panel="m1">
+      <p class="muted">A strategy that only looks at the last round: set its chance of splitting on round 1 and after each kind of round.</p>
+      <div class="inline" style="margin-bottom:12px"><span class="muted">Start from:</span><span id="m1Presets" class="inline"></span></div>
+      <div class="grid">
+        <div class="field wide">
+          <label for="m1Name">Name</label>
+          <input id="m1Name" type="text" placeholder="My memory-one strategy">
+        </div>
+      </div>
+      <div id="m1Sliders" class="m1-sliders"></div>
+      <p id="m1Desc" class="muted"></p>
+      <span class="err" data-err="m1"></span>
+      <div class="actions" style="margin:12px 0 0">
+        <button id="m1Save" type="button" class="primary">Save strategy</button>
+        <button id="m1Cancel" type="button" hidden>Stop editing</button>
+        <strong id="m1Status"></strong>
+      </div>
+    </div>
+
+    <div data-panel="code" hidden>
+      <p class="muted">Write a <code>play()</code> function; it gets the same information as the built-in strategies (see the comments). Tab indents; press Esc then Tab to leave the editor.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="codeName">Name</label>
+          <input id="codeName" type="text" placeholder="My strategy">
+        </div>
+        <div class="field wide">
+          <label for="codeDesc">Description</label>
+          <input id="codeDesc" type="text" placeholder="One sentence shown in the lists">
+        </div>
+      </div>
+      <textarea id="codeText" rows="16" spellcheck="false" aria-label="Strategy code"></textarea>
+      <span class="err" data-err="code"></span>
+      <div class="actions" style="margin:12px 0 0">
+        <button id="codeCheck" type="button">Check code</button>
+        <label for="codeOpp" class="muted">Test against</label>
+        <select id="codeOpp"></select>
+        <button id="codeTest" type="button">Test 30 rounds</button>
+        <button id="codeSave" type="button" class="primary">Save strategy</button>
+        <button id="codeCancel" type="button" hidden>Stop editing</button>
+        <strong id="codeStatus"></strong>
+      </div>
+      <div id="codeTestOut" class="play-history" hidden></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== Checks ===== -->
+<section class="view" data-page="checks" hidden>
+  <section class="card">
+    <h2>Sanity checks</h2>
+    <p class="muted">Engine checks with their own fixed settings (never the settings bar). Also available in the browser console as <code>runSanityChecks()</code>.</p>
+    <div class="actions">
+      <button id="sanityBtn" type="button" class="primary" data-busy>Run sanity checks</button>
+      <strong id="sanityStatus"></strong>
+    </div>
+    <div id="sanityOut" class="scroll"></div>
+  </section>
+</section>
+
+</main>
+
+<!-- Load order matters: strategies, engine and sweep logic, then the shared UI, then one file per page. -->
+<script src="strategies.js"></script>
+<script src="custom-strategies.js"></script>
+<script src="engine.js"></script>
+<script src="sweep.js"></script>
+<script src="analysis.js"></script>
+<script src="evolution.js"></script>
+<script src="play.js"></script>
+<script src="ui-common.js"></script>
+<script src="ui-tournament.js"></script>
+<script src="ui-sweep.js"></script>
+<script src="ui-matchup.js"></script>
+<script src="ui-evolution.js"></script>
+<script src="ui-play.js"></script>
+<script src="ui-strategies.js"></script>
+<script src="ui-checks.js"></script>
+</body>
+</html>
