@@ -10,7 +10,7 @@
 
 <header class="appbar">
   <div class="appbar-inner">
-    <span class="brand">Iterated Prisoner's Dilemma</span>
+    <a class="brand" href="#home">Iterated Prisoner's Dilemma</a>
     <nav id="nav" aria-label="Pages"></nav>
   </div>
 </header>
@@ -114,6 +114,68 @@
 </section>
 
 <div id="errorBox" class="note error" hidden></div>
+
+<!-- ===== Home ===== -->
+<section class="view home" data-page="home" hidden>
+  <section class="hero">
+    <h1>Split or steal?</h1>
+    <p class="lead">Two players meet again and again. Each round, both secretly choose to <strong class="c-split">split</strong> or <strong class="c-steal">steal</strong>.
+      Which strategy comes out on top over many rounds?</p>
+    <div class="inline">
+      <a class="button primary" href="#tournament" data-home-run="tournament">Run a tournament</a>
+      <a class="button" href="#play" data-home-run="play">Play against a bot</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The game</h2>
+    <div class="home-game">
+      <table class="payoff" aria-label="Points per round: yours, then theirs">
+        <tr><th></th><th>They split</th><th>They steal</th></tr>
+        <tr><th>You split</th><td class="po-cc">3 · 3</td><td class="po-cd">0 · 5</td></tr>
+        <tr><th>You steal</th><td class="po-dc">5 · 0</td><td class="po-dd">1 · 1</td></tr>
+      </table>
+      <div class="home-text">
+        <p>Points per round, yours first. Whatever the other player does, stealing earns you more <em>this</em> round,
+          yet two stealers end up with 1 point each instead of 3. That's the dilemma.</p>
+        <p>Played once, stealing is the safe bet. Played over many rounds, players can reward and punish each other,
+          so cooperating can pay off. This app pits 20 strategies against each other (Tit for Tat, Grim Trigger, Pavlov and more)
+          and lets you change the rules to see which ones hold up.</p>
+        <p class="muted">The numbers above are the standard ones; change them, the game length and the amount of noise under <strong>Edit settings</strong> on any page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Try this</h2>
+    <p class="muted">Each one sets up the standard settings, runs, and takes you to the result.</p>
+    <div class="experiments">
+      <button type="button" class="experiment" data-experiment="default">
+        <strong>Run the standard tournament</strong><span>Every strategy plays every other for 200 rounds. The "nice" ones that never steal first come out on top.</span></button>
+      <button type="button" class="experiment" data-experiment="noise">
+        <strong>Add 5% mistakes</strong><span>Now and then a move is flipped by accident. Watch Tit for Tat slip and forgiving strategies rise.</span></button>
+      <button type="button" class="experiment" data-experiment="evolution">
+        <strong>Let them evolve</strong><span>Winners multiply each generation. The exploiters die out within about 25 generations.</span></button>
+      <button type="button" class="experiment" data-experiment="play">
+        <strong>Play a mystery bot</strong><span>Play about 20 rounds against a hidden strategy, then guess which one it was.</span></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What's here</h2>
+    <div class="tiles-nav">
+      <a href="#tournament"><strong>Tournament</strong><span>Every selected strategy plays every other. See who wins and why.</span></a>
+      <a href="#sweep"><strong>Sweep</strong><span>Change one setting step by step, or map two at once.</span></a>
+      <a href="#matchup"><strong>Matchup</strong><span>Two strategies, a thousand games: how lopsided is it?</span></a>
+      <a href="#evolution"><strong>Evolution</strong><span>Let winners multiply over generations, or spread across a grid.</span></a>
+      <a href="#play"><strong>Play</strong><span>Play a bot yourself, then guess which strategy it was.</span></a>
+      <a href="#strategies"><strong>Strategies</strong><span>Choose who plays, tweak them, or build your own.</span></a>
+    </div>
+  </section>
+
+  <p class="home-footer muted">Every run uses a seed, so the same settings always give the same results.
+    Built with plain HTML, CSS and JavaScript; the source is on <a href="https://github.com/YKwagga/Iterated-prisoners-dilemma">GitHub</a>.</p>
+</section>
 
 <!-- ===== Tournament ===== -->
 <section class="view" data-page="tournament">
@@ -591,6 +653,7 @@
 <script src="evolution.js"></script>
 <script src="play.js"></script>
 <script src="ui-common.js"></script>
+<script src="ui-home.js"></script>
 <script src="ui-tournament.js"></script>
 <script src="ui-sweep.js"></script>
 <script src="ui-matchup.js"></script>

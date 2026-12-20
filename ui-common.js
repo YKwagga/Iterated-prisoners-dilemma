@@ -44,9 +44,10 @@ function randomSeed() {
 }
 
 // ---- Pages -------------------------------------------------------------------
-// registerPage({ id, label, init, onShow, onSettingsChange, hidden }). The
+// registerPage({ id, label, init, onShow, onSettingsChange, hidden, hideSettings }). The
 // address (#id) picks the page, so the browser's back button and links work.
-// hidden: true leaves the page out of the navigation (still reachable by #id).
+// hidden: true leaves the page out of the navigation (still reachable by #id);
+// hideSettings: true hides the shared settings bar on that page.
 const PAGES = [];
 function registerPage(page) { PAGES.push(page); }
 function currentPageId() {
@@ -61,7 +62,8 @@ function showPage(id) {
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
   const page = PAGES.find(p => p.id === id);
-  document.title = `${page.label} · Iterated Prisoner's Dilemma`;
+  $("settingsBar").hidden = !!page.hideSettings;
+  document.title = page.id === "home" ? "Iterated Prisoner's Dilemma" : `${page.label} · Iterated Prisoner's Dilemma`;
   if (page.onShow) page.onShow();
 }
 function goTo(id) {

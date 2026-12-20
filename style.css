@@ -313,3 +313,36 @@ kbd { font: 11px ui-monospace, Menlo, monospace; border: 1px solid var(--border-
 @media (max-width: 520px) { .m1-row { grid-template-columns: 1fr 76px; } .m1-row input[type=range] { grid-column: 1 / -1; grid-row: 2; } }
 #codeText { width: 100%; margin-top: 12px; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--bg); color: var(--text);
   border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 12px; resize: vertical; tab-size: 2; }
+
+/* ---- Home page --------------------------------------------------------------------------- */
+.brand { color: var(--text); text-decoration: none; }
+.hero { padding: 26px 2px 24px; }
+.hero h1 { font-size: 30px; margin-bottom: 10px; }
+.lead { font-size: 16px; max-width: 640px; margin-bottom: 18px; }
+.c-split { color: var(--split); }
+.c-steal { color: var(--steal); }
+a.button { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--radius-sm); text-decoration: none;
+  background: var(--raised); color: var(--text); border: 1px solid var(--border-strong); }
+a.button:hover { background: var(--raised-hover); }
+a.button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+a.button.primary:hover { background: var(--accent-hover); }
+.home-game { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.home-text { flex: 1; min-width: 260px; max-width: 640px; }
+.home-text p { margin-bottom: 10px; }
+table.payoff { border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
+table.payoff th, table.payoff td { border: 0; }
+table.payoff th { background: transparent; color: var(--muted); font-weight: 500; text-align: center; }
+table.payoff tr th:first-child { text-align: right; }
+table.payoff td { width: 92px; height: 52px; text-align: center; font-size: 17px; font-weight: 600; border-radius: 6px; }
+/* "table.payoff tr td" beats the zebra-stripe rule for tables. */
+table.payoff tr td.po-cc { background: rgba(63, 166, 107, 0.28); }
+table.payoff tr td.po-cd, table.payoff tr td.po-dc { background: rgba(214, 92, 92, 0.22); }
+table.payoff tr td.po-dd { background: rgba(229, 192, 123, 0.18); }
+.experiments, .tiles-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+button.experiment, .tiles-nav a { display: flex; flex-direction: column; gap: 4px; height: auto; text-align: left; padding: 12px 14px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font: inherit; cursor: pointer; }
+button.experiment:hover, .tiles-nav a:hover { border-color: var(--accent); background: var(--bg); }
+button.experiment span, .tiles-nav a span { color: var(--muted); font-size: 13px; }
+button.experiment strong { color: var(--accent); }
+.home-footer { margin: 4px 2px 0; font-size: 13px; }
+.home-footer a { color: var(--accent); }

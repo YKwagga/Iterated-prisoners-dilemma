@@ -14,6 +14,7 @@ Use the link above, or download the repo and open `index.html` in a browser
 
 ## Pages
 
+- **Home**: what the game is, the rules, and one-click experiments to start with.
 - **Tournament**: round robin of the selected strategies. Scorecard, head-to-head
   table, every game round by round, and confidence ranges across several seeds.
 - **Sweep**: one tournament per value of a setting (e.g. noise 0–20%), as a rank
